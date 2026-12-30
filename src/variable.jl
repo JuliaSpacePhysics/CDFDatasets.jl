@@ -58,6 +58,7 @@ function Base.view(var::CDFVariable, I...)
 end
 
 function readregion!(a::CDFVariable, aout, inds::AbstractUnitRange...)
+    isempty(aout) && return aout
     m = a.mask
     isnothing(m) ? readregion!(parent(a), aout, inds...) : _readmasked!(parent(a), aout, m, inds)
     return aout
@@ -67,7 +68,7 @@ function _readmasked!(data, aout::Array, m, inds)
     S = eltype(data)
     raw = aout isa Array{S} ? aout : Array{S}(undef, size(aout))
     readregion!(data, raw, inds...)
-    SDM.mask_invalid!(aout, raw, m[inds[1]], 1)
+    SDM.mask_invalid!(aout, raw, _hascomponents(m) ? m[inds[1]] : m, 1)
     return aout
 end
 

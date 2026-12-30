@@ -1,0 +1,1 @@
+- Reading a scalar view or an empty selection of components works with validity checks enabled.

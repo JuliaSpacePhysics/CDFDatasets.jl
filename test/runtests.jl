@@ -194,6 +194,9 @@ end
         @test isequal(Array(view(lazy, 2:3, :)), decoded[2:3, :])
         @test isequal(Array(view(view(lazy, 2:3, :), 2:2, :)), decoded[3:3, :])
         @test isequal(Array(selectdim(lazy, 1, 2)), decoded[2, :])
+        @test view(lazy, 2, 2)[] == 6
+        @test isnan(view(lazy, 2, 1)[])
+        @test size(Array(view(lazy, 1:0, :))) == (0, 3)
         @test isequal(Array(view(lazy, :)), vec(decoded))
         @test isequal(Array(reshape(lazy, (1, 9))), reshape(decoded, 1, 9))
         @test !(reshape(lazy, (1, 9)) isa CDFVariable)  # its attributes describe the stored dimensions
